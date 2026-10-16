@@ -1,9 +1,9 @@
 # Hybrid Quantum-Resistant Payment Architecture (PQC-UPI)
 
-[![Python 3.10+](https://img.shields.sh/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+<!-- [![Python 3.10+](https://img.shields.sh/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![NIST PQC Standards](https://img.shields.sh/badge/NIST-FIPS%20203%20%2F%20FIPS%20204-green.svg)](https://csrc.nist.gov/projects/post-quantum-cryptography)
 [![Qiskit 1.0+](https://img.shields.sh/badge/Qiskit-1.0%2B-6100FF.svg)](https://qiskit.org/)
-[![License: MIT](https://img.shields.sh/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.sh/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) -->
 
 A two-tiered, hybrid quantum-safe payment architecture designed to protect digital payment rails (such as India's **Unified Payments Interface - UPI**) against **Harvest-Now-Decrypt-Later (HNDL)** quantum network eavesdropping and client-side payload modification attacks.
 
@@ -209,4 +209,3 @@ While ML-DSA-44 increases signature payload size by $\sim 2.3 \text{ KB}$, this 
 This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
 ```
 
-I have created the complete `README.md` file for your GitHub repository. It covers everything from the theoretical background, architecture diagrams, and software prerequisites to installation steps, benchmarking results, threat matrices, and execution commands.
