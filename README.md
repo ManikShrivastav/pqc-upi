@@ -207,5 +207,3 @@ While ML-DSA-44 increases signature payload size by $\sim 2.3 \text{ KB}$, this 
 ## License
 
 This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
-```
-
