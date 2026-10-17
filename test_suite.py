@@ -158,5 +158,23 @@ class TestPQCUPIArchitecture(unittest.TestCase):
         self.assertGreater(qber, 0.11)
         self.assertEqual(qkd_key, b"")
 
+    def test_05_balance_underflow_prevention(self):
+        """Test transaction rejection when amount exceeds user balance."""
+        payload = self.client.construct_and_sign_transaction(payee_vpa="merchant@upi", amount=999999.00)
+        c_kem, aes_nonce, enc_payload = self.client.encrypt_payload_with_kem(payload, self.gw_kem_pk)
+
+        is_valid, _, _, dec_payload = self.gateway.decrypt_and_validate_request(c_kem, aes_nonce, enc_payload)
+        self.assertTrue(is_valid)
+
+        qkd_key, _, qkd_success = self.qkd.execute_key_exchange(eavesdropper_active=False)
+        self.assertTrue(qkd_success)
+
+        clearing_msg = json.dumps({"payee_vpa": dec_payload["payee_vpa"], "amount": dec_payload["amount"]}).encode()
+        aes_nonce_cbs = os.urandom(12)
+        ciphertext = AESGCM(qkd_key).encrypt(aes_nonce_cbs, clearing_msg, None)
+
+        settlement = self.cbs.process_settlement(ciphertext, aes_nonce_cbs, qkd_key)
+        self.assertEqual(settlement["status"], "REJECTED_INSUFFICIENT_FUNDS")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

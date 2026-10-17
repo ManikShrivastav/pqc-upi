@@ -88,7 +88,16 @@ def process_payment(req: PaymentRequest):
     aes_nonce_cbs = os.urandom(12)
     ciphertext_cbs = AESGCM(qkd_key).encrypt(aes_nonce_cbs, clearing_msg, None)
 
-    settlement = cbs.process_settlement(ciphertext_cbs, aes_nonce_cbs, qkd_key)
+    settlement = cbs.process_settlement(ciphertext_cbs, aes_nonce_cbs, qkd_key, sender_vpa="user@upi")
+
+    if settlement["status"] == "FAILED_INSUFFICIENT_FUNDS":
+        return {
+            "success": False,
+            "stage": "CBS_SETTLEMENT",
+            "message": f"TRANSACTION_REJECTED: Insufficient Funds (Available: ₹{settlement['sender_balance']:.2f}, Requested: ₹{settlement['requested_amount']:.2f})",
+            "qber": round(qber * 100, 2),
+            "settlement": settlement
+        }
 
     return {
         "success": True,

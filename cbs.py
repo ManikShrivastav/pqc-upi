@@ -4,8 +4,10 @@ import json
 from typing import Dict, Any
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
+
 class CoreBankingSystem:
     def __init__(self):
+        # Simulated ledger balances
         self.ledgers = {
             "user@upi": 10000.00,
             "merchant@upi": 2500.00
@@ -21,11 +23,15 @@ class CoreBankingSystem:
             tx_data = json.loads(decrypted_bytes.decode())
 
             payee_vpa = tx_data["payee_vpa"]
-            amount = tx_data["amount"]
+            amount = float(tx_data["amount"])
 
-            if self.ledgers.get(sender_vpa, 0) >= amount:
+            sender_balance = self.ledgers.get(sender_vpa, 0.0)
+            payee_balance = self.ledgers.get(payee_vpa, 0.0)
+
+            # Balance Underflow Check
+            if sender_balance >= amount:
                 self.ledgers[sender_vpa] -= amount
-                self.ledgers[payee_vpa] = self.ledgers.get(payee_vpa, 0) + amount
+                self.ledgers[payee_vpa] = payee_balance + amount
                 return {
                     "status": "SETTLED_SUCCESS",
                     "sender_balance": self.ledgers[sender_vpa],
@@ -33,7 +39,15 @@ class CoreBankingSystem:
                     "settled_amount": amount
                 }
             else:
-                return {"status": "FAILED_INSUFFICIENT_FUNDS"}
+                return {
+                    "status": "FAILED_INSUFFICIENT_FUNDS",
+                    "sender_balance": sender_balance,
+                    "payee_balance": payee_balance,
+                    "requested_amount": amount
+                }
 
         except Exception as e:
-            return {"status": "DECRYPTION_OR_INTEGRITY_FAILURE", "error": str(e)}
+            return {
+                "status": "DECRYPTION_OR_INTEGRITY_FAILURE",
+                "error": str(e)
+            }
