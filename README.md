@@ -232,7 +232,7 @@ sudo ldconfig
 
 ```bash
 # Clone Repository
-git clone https://github.com/your-username/pqc-upi-quantum-banking.git
+git clone https://github.com/ManikShrivastav/pqc-upi.git
 cd pqc-upi-quantum-banking
 
 # Setup Virtual Environment
